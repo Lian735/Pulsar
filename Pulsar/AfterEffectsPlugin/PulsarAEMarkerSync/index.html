@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Pulsar Beat Sync</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <main>
+        <header>
+            <div>
+                <h1>Pulsar</h1>
+                <p>Beat Marker Sync</p>
+            </div>
+            <button id="refreshButton" title="Refresh sync file">Refresh</button>
+        </header>
+
+        <section class="status-card">
+            <div class="metric">
+                <span>Markers</span>
+                <strong id="markerCount">0</strong>
+            </div>
+            <div class="metric">
+                <span>Target</span>
+                <strong id="targetLabel">-</strong>
+            </div>
+        </section>
+
+        <section class="details">
+            <label>Sync file</label>
+            <p id="syncPath"></p>
+
+            <label>Source</label>
+            <p id="sourceName">No Pulsar sync package loaded.</p>
+
+            <label>Generated</label>
+            <p id="generatedAt">-</p>
+        </section>
+
+        <section class="actions">
+            <label class="toggle">
+                <input id="autoApplyToggle" type="checkbox" checked>
+                <span>Auto apply when Pulsar updates</span>
+            </label>
+
+            <button id="applyButton" class="primary">Apply Markers</button>
+            <button id="openFolderButton">Reveal Sync Folder</button>
+        </section>
+
+        <footer id="statusText">Waiting for Pulsar.</footer>
+    </main>
+
+    <script src="js/CSInterface.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
