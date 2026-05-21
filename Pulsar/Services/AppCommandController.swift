@@ -66,7 +66,7 @@ final class AppCommandController: ObservableObject {
         Pulsar uses Demucs for local stem separation.
 
         Legal information:
-        Imprint: https://www.moysoft.com/en/imprint.html
+        Imprint: https://www.moysoft.com/en/imprint
         Privacy Policy: https://www.moysoft.com/en/privacy
         EULA: https://www.moysoft.com/en/eula
         """
@@ -80,7 +80,7 @@ final class AppCommandController: ObservableObject {
         )
 
         for urlString in [
-            "https://www.moysoft.com/en/imprint.html",
+            "https://www.moysoft.com/en/imprint",
             "https://www.moysoft.com/en/privacy",
             "https://www.moysoft.com/en/eula"
         ] {
