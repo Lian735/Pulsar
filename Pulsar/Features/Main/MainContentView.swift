@@ -24,6 +24,7 @@ struct MainContentView: View {
     @Binding var isStemMixReadyPopoverPresented: Bool
     @Binding var isAfterEffectsEmergencySetupPresented: Bool
 
+    let isAnalysisBusy: Bool
     let onImport: () -> Void
     let onExportStemMix: () -> Void
     let onFinishMarkerDrag: (Double) -> Void
@@ -67,8 +68,12 @@ struct MainContentView: View {
                         onMarkerDragChanged: { pendingMarkerDragDelta = $0 },
                         onMarkerDragEnded: onFinishMarkerDrag,
                         onDeleteMarkerNear: onDeleteMarkerNear,
-                        onTogglePlayback: { playback.togglePlayback() }
+                        onTogglePlayback: {
+                            guard canControlPlayback else { return }
+                            playback.togglePlayback()
+                        }
                     )
+                    .disabled(isAnalysisBusy)
                     .frame(maxWidth: .infinity)
                     .frame(height: 200)
                     .padding(.horizontal, 13)
@@ -77,11 +82,14 @@ struct MainContentView: View {
                         duration: analyzer.duration,
                         currentTime: playback.currentTime,
                         markers: analyzer.beatTimestamps,
-                        onTogglePlayback: { playback.togglePlayback() },
+                        onTogglePlayback: {
+                            guard canControlPlayback else { return }
+                            playback.togglePlayback()
+                        },
                         onSeek: { playback.seek(to: $0) }
                     )
                     .frame(height: 54)
-                    .disabled(analyzer.samples.isEmpty)
+                    .disabled(!canControlPlayback)
                 }
                 .padding(.horizontal, 14)
                 .padding(.top, 14)
@@ -89,9 +97,9 @@ struct MainContentView: View {
                 .background(Color.primary.opacity(0.06 + (0.08 * beatBackgroundGlowAmount)))
                 .clipShape(RoundedRectangle(cornerRadius: pulsarCornerRadius))
                 .glassEffect(.regular, in: RoundedRectangle(cornerRadius: pulsarCornerRadius))
-                .opacity(analyzer.isLoading && !analyzer.waveformPeaks.isEmpty ? 0.55 : 1)
+                .opacity(isAnalysisBusy && !analyzer.waveformPeaks.isEmpty ? 0.55 : 1)
                 .animation(.easeInOut(duration: 0.24), value: analyzer.analysisRevision)
-                .animation(.easeInOut(duration: 0.18), value: analyzer.isLoading)
+                .animation(.easeInOut(duration: 0.18), value: isAnalysisBusy)
                 .overlay {
                     if analyzer.waveformPeaks.isEmpty && !analyzer.isLoading {
                         emptyWaveformState
@@ -101,6 +109,7 @@ struct MainContentView: View {
                 TransportBarView(
                     analyzer: analyzer,
                     playback: playback,
+                    canControlPlayback: canControlPlayback,
                     selectedMarkerIndices: selectedMarkerIndices,
                     timecode: viewModel.timecode,
                     onUndo: {
@@ -166,5 +175,9 @@ struct MainContentView: View {
                 .font(.headline)
         }
         .padding()
+    }
+
+    private var canControlPlayback: Bool {
+        !analyzer.samples.isEmpty && !isAnalysisBusy
     }
 }

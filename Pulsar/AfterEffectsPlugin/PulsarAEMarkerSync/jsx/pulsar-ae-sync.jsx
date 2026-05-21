@@ -17,6 +17,18 @@ var PulsarSync = PulsarSync || {};
         return text;
     }
 
+    function parseJsonPayload(text) {
+        var normalized = String(text || "").replace(/^\uFEFF/, "");
+
+        if (typeof JSON !== "undefined" && JSON.parse) {
+            return JSON.parse(normalized);
+        }
+
+        // Older ExtendScript engines used by After Effects may not expose JSON.
+        // Pulsar owns this local sync file, so eval is an AE-only compatibility path.
+        return eval("(" + normalized + ")");
+    }
+
     function findNamedComp(name) {
         if (!app.project || !name) {
             return null;
@@ -212,11 +224,7 @@ var PulsarSync = PulsarSync || {};
 
     PulsarSync.applyFile = function (filePath) {
         try {
-            if (typeof JSON === "undefined" || !JSON.parse) {
-                throw new Error("This After Effects version does not expose JSON.parse to scripts.");
-            }
-
-            var payload = JSON.parse(readFile(filePath));
+            var payload = parseJsonPayload(readFile(filePath));
             var settings = payload.settings || {};
             var markers = payload.markers || [];
             var comp = resolveComp(settings);

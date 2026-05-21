@@ -2,6 +2,8 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct ContentView: View {
+    @EnvironmentObject private var appCommands: AppCommandController
+
     @StateObject private var runner = DemucsRunner()
     @StateObject private var analyzer = AudioAnalyzer()
     @StateObject private var playback = AudioPlaybackController()
@@ -52,14 +54,28 @@ struct ContentView: View {
     var body: some View {
         mainContent
         .background(TextFocusDismisser())
-        .background(SpaceKeyHandler(onSpace: { playback.togglePlayback() }))
+        .background(SpaceKeyHandler(onSpace: {
+            guard canControlPlayback else { return }
+            playback.togglePlayback()
+        }))
+        .overlay {
+            BusyCursorView(isActive: isAnalysisBusy)
+                .allowsHitTesting(false)
+        }
         .fileImporter(isPresented: $isImporterPresented, allowedContentTypes: [.audio]) { result in
             if case let .success(url) = result {
                 importAudio(url)
             }
         }
-        .onAppear { viewModel.startAfterEffectsConnectionMonitor() }
+        .onAppear {
+            configureAppCommands()
+            refreshAppCommandState()
+            viewModel.startAfterEffectsConnectionMonitor()
+        }
         .onDisappear { viewModel.stopAfterEffectsConnectionMonitor() }
+        .onOpenURL { url in
+            openIncomingURL(url)
+        }
         .onDrop(of: [UTType.fileURL.identifier], isTargeted: $isTargeted) { providers in
             viewModel.handleDrop(providers, importAudio: importAudio)
         }
@@ -95,10 +111,20 @@ struct ContentView: View {
                     }
                 )
             }
+            refreshAppCommandState()
             viewModel.publishAfterEffectsSyncIfNeeded(selectedMarkerIndices: selectedMarkerIndices)
         }
         .onChange(of: analyzer.beatTimestamps) { _, _ in
+            refreshAppCommandState()
             viewModel.publishAfterEffectsSyncIfNeeded(selectedMarkerIndices: selectedMarkerIndices)
+        }
+        .onChange(of: analyzer.canUndo) { _, _ in refreshAppCommandState() }
+        .onChange(of: analyzer.canRedo) { _, _ in refreshAppCommandState() }
+        .onChange(of: isAnalysisBusy) { _, isBusy in
+            if isBusy {
+                playback.pause()
+            }
+            refreshAppCommandState()
         }
         .onChange(of: selectedMarkerIndices) { _, _ in
             viewModel.publishAfterEffectsSyncIfNeeded(selectedMarkerIndices: selectedMarkerIndices)
@@ -117,6 +143,7 @@ struct ContentView: View {
                 triggerStemGlow: triggerStemGlow
             )
         }
+        .onChange(of: playback.isPlaying) { _, _ in refreshAppCommandState() }
         .sheet(isPresented: $isAfterEffectsEmergencySetupPresented) {
             AfterEffectsEmergencySetupSheet(
                 afterEffectsSync: afterEffectsSync,
@@ -147,6 +174,7 @@ struct ContentView: View {
             previewBeatGlowEnabled: $previewBeatGlowEnabled,
             isStemMixReadyPopoverPresented: $isStemMixReadyPopoverPresented,
             isAfterEffectsEmergencySetupPresented: $isAfterEffectsEmergencySetupPresented,
+            isAnalysisBusy: isAnalysisBusy,
             onImport: { isImporterPresented = true },
             onExportStemMix: {
                 viewModel.exportCurrentStemMix(
@@ -187,6 +215,14 @@ struct ContentView: View {
         )
     }
 
+    private var isAnalysisBusy: Bool {
+        analyzer.isLoading || analyzer.isAnalyzing
+    }
+
+    private var canControlPlayback: Bool {
+        !analyzer.samples.isEmpty && !isAnalysisBusy
+    }
+
     private func importAudio(_ url: URL) {
         viewModel.importAudio(url) {
             playback.stop()
@@ -197,6 +233,61 @@ struct ContentView: View {
             deletionSelectionRect = nil
             runner.stemFiles.removeAll()
         }
+    }
+
+    private func configureAppCommands() {
+        appCommands.openAudio = {
+            isImporterPresented = true
+        }
+        appCommands.undo = {
+            withAnimation(.spring(response: 0.28, dampingFraction: 0.72)) {
+                analyzer.undoMarkerEdit()
+                selectedMarkerIndices.removeAll()
+                deletionMarkerIndices.removeAll()
+                deletionSelectionRect = nil
+            }
+        }
+        appCommands.redo = {
+            withAnimation(.spring(response: 0.28, dampingFraction: 0.72)) {
+                analyzer.redoMarkerEdit()
+                selectedMarkerIndices.removeAll()
+                deletionMarkerIndices.removeAll()
+                deletionSelectionRect = nil
+            }
+        }
+        appCommands.togglePlayback = {
+            guard canControlPlayback else { return }
+            playback.togglePlayback()
+        }
+        appCommands.stopPlayback = {
+            playback.stop()
+        }
+    }
+
+    private func refreshAppCommandState() {
+        appCommands.updateState(
+            canUndo: analyzer.canUndo,
+            canRedo: analyzer.canRedo,
+            canControlPlayback: canControlPlayback,
+            isPlaying: playback.isPlaying
+        )
+    }
+
+    private func openIncomingURL(_ url: URL) {
+        if url.isFileURL {
+            importAudio(url)
+            return
+        }
+
+        guard url.scheme?.caseInsensitiveCompare("pulsar") == .orderedSame else { return }
+        guard let components = URLComponents(url: url, resolvingAgainstBaseURL: false) else { return }
+        guard let urlValue = components.queryItems?.first(where: { $0.name == "url" })?.value,
+              let fileURL = URL(string: urlValue)
+        else {
+            return
+        }
+
+        importAudio(fileURL)
     }
 
     private func refreshAnalysisInput() {

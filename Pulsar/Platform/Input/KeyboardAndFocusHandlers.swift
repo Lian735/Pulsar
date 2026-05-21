@@ -1,6 +1,43 @@
 import AppKit
 import SwiftUI
 
+struct BusyCursorView: NSViewRepresentable {
+    let isActive: Bool
+
+    func makeNSView(context: Context) -> BusyCursorNSView {
+        let view = BusyCursorNSView()
+        view.isActive = isActive
+        return view
+    }
+
+    func updateNSView(_ nsView: BusyCursorNSView, context: Context) {
+        nsView.isActive = isActive
+    }
+}
+
+final class BusyCursorNSView: NSView {
+    var isActive = false {
+        didSet {
+            window?.invalidateCursorRects(for: self)
+            if isActive {
+                Self.loadingCursor.set()
+            }
+        }
+    }
+
+    override func resetCursorRects() {
+        super.resetCursorRects()
+        guard isActive else { return }
+        addCursorRect(bounds, cursor: Self.loadingCursor)
+    }
+
+    private static let loadingCursor: NSCursor = {
+        let image = NSImage(systemSymbolName: "hourglass", accessibilityDescription: "Loading") ?? NSImage(size: NSSize(width: 24, height: 24))
+        image.size = NSSize(width: 24, height: 24)
+        return NSCursor(image: image, hotSpot: NSPoint(x: 12, y: 12))
+    }()
+}
+
 struct SpaceKeyHandler: NSViewRepresentable {
     let onSpace: () -> Void
 

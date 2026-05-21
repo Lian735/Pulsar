@@ -30,10 +30,13 @@ final class ContentViewModel: ObservableObject {
         afterEffectsSync.refreshPluginInstallState()
         afterEffectsSync.refreshAfterEffectsConnectionStatus()
         afterEffectsConnectionTimer?.invalidate()
-        afterEffectsConnectionTimer = Timer.scheduledTimer(withTimeInterval: 1.5, repeats: true) { [weak self] _ in
-            Task { @MainActor in
-                self?.afterEffectsSync.refreshAfterEffectsConnectionStatus()
-            }
+        afterEffectsConnectionTimer = Timer.scheduledTimer(timeInterval: 1.5, target: Self.self, selector: #selector(Self.timerFired(_:)), userInfo: WeakBox(self), repeats: true)
+    }
+
+    @objc private static func timerFired(_ timer: Timer) {
+        guard let weakBox = timer.userInfo as? WeakBox<ContentViewModel>, let self = weakBox.value else { return }
+        Task { @MainActor in
+            self.afterEffectsSync.refreshAfterEffectsConnectionStatus()
         }
     }
 
@@ -505,4 +508,9 @@ final class ContentViewModel: ObservableObject {
         default: "Label \(index)"
         }
     }
+}
+
+final class WeakBox<T: AnyObject> {
+    weak var value: T?
+    init(_ value: T) { self.value = value }
 }

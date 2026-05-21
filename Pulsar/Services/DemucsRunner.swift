@@ -38,9 +38,18 @@ class DemucsRunner: ObservableObject {
                 let process = Process()
                 process.executableURL = binaryURL
                 process.arguments = ["-o", outputFolder.path, inputFile.path]
+                let outputPipe = Pipe()
+                let errorPipe = Pipe()
+                process.standardOutput = outputPipe
+                process.standardError = errorPipe
 
                 try process.run()
                 process.waitUntilExit()
+
+                let processOutput = Self.processLog(
+                    standardOutput: outputPipe.fileHandleForReading.readDataToEndOfFile(),
+                    standardError: errorPipe.fileHandleForReading.readDataToEndOfFile()
+                )
                 
                 DispatchQueue.main.async {
                     self.isProcessing = false
@@ -51,7 +60,9 @@ class DemucsRunner: ObservableObject {
                             ? "Stem separation finished, but no WAV stems were found in app storage."
                             : "Stem separation finished. Found \(stems.count) stem files."
                     } else {
-                        self.status = "Error: stem separation stopped with status \(process.terminationStatus)."
+                        self.status = processOutput.isEmpty
+                            ? "Error: stem separation stopped with status \(process.terminationStatus)."
+                            : "Error: stem separation stopped with status \(process.terminationStatus): \(processOutput)"
                     }
                 }
             } catch {
@@ -61,6 +72,24 @@ class DemucsRunner: ObservableObject {
                 }
             }
         }
+    }
+
+    private static func processLog(standardOutput: Data, standardError: Data) -> String {
+        let output = String(data: standardOutput, encoding: .utf8) ?? ""
+        let error = String(data: standardError, encoding: .utf8) ?? ""
+        let combined = [error, output]
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+            .joined(separator: "\n")
+
+        guard !combined.isEmpty else { return "" }
+
+        let lines = combined
+            .split(whereSeparator: \.isNewline)
+            .suffix(4)
+            .joined(separator: " ")
+
+        return String(lines.prefix(600))
     }
 
     private static func demucsOutputFolder() throws -> URL {

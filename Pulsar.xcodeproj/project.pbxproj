@@ -7,6 +7,9 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		8C7A13CE2FBF4F9B008E92C9 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 8C7A13CD2FBF4F9B008E92C9 /* Sparkle */; };
+		B8E1000B2FBF70000000000B /* PulsarShareExtension.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = B8E100012FBF700000000001 /* PulsarShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, CodeSignOnCopy, ); }; };
+		B8E1000E2FBF70000000000E /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8E1000F2FBF70000000000F /* ShareViewController.swift */; };
 		B8A1D4C92FB4C02000AE0001 /* Pulsar/AfterEffectsPlugin in Resources */ = {isa = PBXBuildFile; fileRef = B8A1D4C82FB4C02000AE0001 /* Pulsar/AfterEffectsPlugin */; };
 /* End PBXBuildFile section */
 
@@ -18,11 +21,35 @@
 			remoteGlobalIDString = 8C9AC2522FB482FA00B45D47;
 			remoteInfo = Pulsar;
 		};
+		B8E1000C2FBF70000000000C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8C9AC24B2FB482FA00B45D47 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B8E100062FBF700000000006;
+			remoteInfo = PulsarShareExtension;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B8E1000A2FBF70000000000A /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B8E1000B2FBF70000000000B /* PulsarShareExtension.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		54604F16DED547F48090F6D0 /* PulsarTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PulsarTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		8C9AC2532FB482FA00B45D47 /* Pulsar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Pulsar.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B8E100012FBF700000000001 /* PulsarShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PulsarShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B8E1000F2FBF70000000000F /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		B8E100102FBF700000000010 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		B8A1D4C82FB4C02000AE0001 /* Pulsar/AfterEffectsPlugin */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Pulsar/AfterEffectsPlugin; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -41,6 +68,14 @@
 
 /* Begin PBXFrameworksBuildPhase section */
 		8C9AC2502FB482FA00B45D47 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8C7A13CE2FBF4F9B008E92C9 /* Sparkle in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B8E100042FBF700000000004 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -69,16 +104,27 @@
 			isa = PBXGroup;
 			children = (
 				8C9AC2552FB482FA00B45D47 /* Pulsar */,
+				B8E100022FBF700000000002 /* PulsarShareExtension */,
 				11707ED2124A4279A51B661E /* PulsarTests */,
 				8C9AC2542FB482FA00B45D47 /* Products */,
 				8C233AA82FBBC67A00E05AC1 /* Recovered References */,
 			);
 			sourceTree = "<group>";
 		};
+		B8E100022FBF700000000002 /* PulsarShareExtension */ = {
+			isa = PBXGroup;
+			children = (
+				B8E100102FBF700000000010 /* Info.plist */,
+				B8E1000F2FBF70000000000F /* ShareViewController.swift */,
+			);
+			path = PulsarShareExtension;
+			sourceTree = "<group>";
+		};
 		8C9AC2542FB482FA00B45D47 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				8C9AC2532FB482FA00B45D47 /* Pulsar.app */,
+				B8E100012FBF700000000001 /* PulsarShareExtension.appex */,
 				54604F16DED547F48090F6D0 /* PulsarTests.xctest */,
 			);
 			name = Products;
@@ -117,20 +163,43 @@
 				8C9AC24F2FB482FA00B45D47 /* Sources */,
 				8C9AC2502FB482FA00B45D47 /* Frameworks */,
 				8C9AC2512FB482FA00B45D47 /* Resources */,
+				8C7A13CF2FBF58D0008E92C9 /* Sign bundled run_demucs */,
+				B8E1000A2FBF70000000000A /* Embed App Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				B8E1000D2FBF70000000000D /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				8C9AC2552FB482FA00B45D47 /* Pulsar */,
 			);
 			name = Pulsar;
 			packageProductDependencies = (
+				8C7A13CD2FBF4F9B008E92C9 /* Sparkle */,
 			);
 			productName = Pulsar;
 			productReference = 8C9AC2532FB482FA00B45D47 /* Pulsar.app */;
 			productType = "com.apple.product-type.application";
+		};
+		B8E100062FBF700000000006 /* PulsarShareExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B8E100092FBF700000000009 /* Build configuration list for PBXNativeTarget "PulsarShareExtension" */;
+			buildPhases = (
+				B8E100032FBF700000000003 /* Sources */,
+				B8E100042FBF700000000004 /* Frameworks */,
+				B8E100052FBF700000000005 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PulsarShareExtension;
+			packageProductDependencies = (
+			);
+			productName = PulsarShareExtension;
+			productReference = B8E100012FBF700000000001 /* PulsarShareExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -149,6 +218,9 @@
 					8C9AC2522FB482FA00B45D47 = {
 						CreatedOnToolsVersion = 26.3;
 					};
+					B8E100062FBF700000000006 = {
+						CreatedOnToolsVersion = 26.3;
+					};
 				};
 			};
 			buildConfigurationList = 8C9AC24E2FB482FA00B45D47 /* Build configuration list for PBXProject "Pulsar" */;
@@ -160,12 +232,16 @@
 			);
 			mainGroup = 8C9AC24A2FB482FA00B45D47;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				8C7A13CC2FBF4F9B008E92C9 /* XCRemoteSwiftPackageReference "Sparkle" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 8C9AC2542FB482FA00B45D47 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				8C9AC2522FB482FA00B45D47 /* Pulsar */,
+				B8E100062FBF700000000006 /* PulsarShareExtension */,
 				6961F694FCB64CECA25EE4BD /* PulsarTests */,
 			);
 		};
@@ -180,6 +256,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B8E100052FBF700000000005 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		E70EB0827B4D4A56BE16BD83 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -188,6 +271,28 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		8C7A13CF2FBF58D0008E92C9 /* Sign bundled run_demucs */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/run_demucs",
+				"$(SRCROOT)/Config/RunDemucs.entitlements",
+			);
+			name = "Sign bundled run_demucs";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/run_demucs",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/run_demucs.cstemp",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -euo pipefail\n\nBINARY=\"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/run_demucs\"\nENTITLEMENTS=\"${SRCROOT}/Config/RunDemucs.entitlements\"\n\nif [ ! -f \"$BINARY\" ]; then\n    exit 0\nfi\n\nif [ \"${CODE_SIGNING_ALLOWED:-NO}\" != \"YES\" ]; then\n    exit 0\nfi\n\nif [ -z \"${EXPANDED_CODE_SIGN_IDENTITY:-}\" ] || [ \"${EXPANDED_CODE_SIGN_IDENTITY}\" = \"-\" ]; then\n    exit 0\nfi\n\n/usr/bin/codesign --force --sign \"${EXPANDED_CODE_SIGN_IDENTITY}\" --options runtime --entitlements \"$ENTITLEMENTS\" --timestamp=none \"$BINARY\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		703D0356B5B04AAD916CA18A /* Sources */ = {
@@ -204,6 +309,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B8E100032FBF700000000003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B8E1000E2FBF70000000000E /* ShareViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -211,6 +324,11 @@
 			isa = PBXTargetDependency;
 			target = 8C9AC2522FB482FA00B45D47 /* Pulsar */;
 			targetProxy = 2A7DB8AB4B414BB0BD6F6D87 /* PBXContainerItemProxy */;
+		};
+		B8E1000D2FBF70000000000D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B8E100062FBF700000000006 /* PulsarShareExtension */;
+			targetProxy = B8E1000C2FBF70000000000C /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -221,7 +339,7 @@
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 84TRSZD4QB;
+				DEVELOPMENT_TEAM = XBM7V2VAZ9;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -271,7 +389,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = dwarf;
-				DEVELOPMENT_TEAM = 84TRSZD4QB;
+				DEVELOPMENT_TEAM = XBM7V2VAZ9;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -335,7 +453,7 @@
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				DEVELOPMENT_TEAM = 84TRSZD4QB;
+				DEVELOPMENT_TEAM = XBM7V2VAZ9;
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -364,21 +482,21 @@
 				AUTOMATION_APPLE_EVENTS = NO;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 84TRSZD4QB;
+				CURRENT_PROJECT_VERSION = 8;
+				DEVELOPMENT_TEAM = XBM7V2VAZ9;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_RESOURCE_ACCESS_PHOTO_LIBRARY = NO;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/Pulsar-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.moysoft.Pulsar;
+				PRODUCT_BUNDLE_IDENTIFIER = moysoft.Pulsar;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;
@@ -404,21 +522,21 @@
 				AUTOMATION_APPLE_EVENTS = NO;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 84TRSZD4QB;
+				CURRENT_PROJECT_VERSION = 8;
+				DEVELOPMENT_TEAM = XBM7V2VAZ9;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_PREVIEWS = YES;
 				ENABLE_RESOURCE_ACCESS_PHOTO_LIBRARY = NO;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "Config/Pulsar-Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.moysoft.Pulsar;
+				PRODUCT_BUNDLE_IDENTIFIER = moysoft.Pulsar;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;
@@ -436,13 +554,79 @@
 			};
 			name = Release;
 		};
+		B8E100072FBF700000000007 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 8;
+				DEVELOPMENT_TEAM = XBM7V2VAZ9;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "PulsarShareExtension/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = moysoft.Pulsar.ShareExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B8E100082FBF700000000008 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 8;
+				DEVELOPMENT_TEAM = XBM7V2VAZ9;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "PulsarShareExtension/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = moysoft.Pulsar.ShareExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
 		EBB6A937B89348D3A43B05A7 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = 84TRSZD4QB;
+				DEVELOPMENT_TEAM = XBM7V2VAZ9;
 				GENERATE_INFOPLIST_FILE = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -487,7 +671,35 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		B8E100092FBF700000000009 /* Build configuration list for PBXNativeTarget "PulsarShareExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B8E100072FBF700000000007 /* Debug */,
+				B8E100082FBF700000000008 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		8C7A13CC2FBF4F9B008E92C9 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.9.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8C7A13CD2FBF4F9B008E92C9 /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8C7A13CC2FBF4F9B008E92C9 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 8C9AC24B2FB482FA00B45D47 /* Project object */;
 }

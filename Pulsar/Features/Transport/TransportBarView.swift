@@ -3,6 +3,7 @@ import SwiftUI
 struct TransportBarView: View {
     @ObservedObject var analyzer: AudioAnalyzer
     @ObservedObject var playback: AudioPlaybackController
+    let canControlPlayback: Bool
     let selectedMarkerIndices: Set<Int>
     let timecode: (Double) -> String
     let onUndo: () -> Void
@@ -82,7 +83,7 @@ struct TransportBarView: View {
             .keyboardShortcut(.space, modifiers: [])
             .buttonStyle(.plain)
             .help(playback.isPlaying ? "Pause" : "Play")
-            .disabled(analyzer.samples.isEmpty)
+            .disabled(!canControlPlayback)
         }
         .buttonStyle(.bordered)
     }
